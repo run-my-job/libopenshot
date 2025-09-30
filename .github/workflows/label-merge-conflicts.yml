@@ -12,7 +12,7 @@ on: push
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   triage:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: eps1lon/actions-label-merge-conflict@v2.1.0
         with:
@@ -26,4 +26,3 @@ jobs:
           retryMax: 5
           # String. Comment to add when the pull request is conflicting. Supports markdown.
           commentOnDirty: 'Merge conflicts have been detected on this PR, please resolve.'
-  

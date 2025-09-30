@@ -7,22 +7,22 @@ on: [push, pull_request]
 
 jobs:
   build:
-    runs-on: ${{ matrix.sys.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         sys:
-          - { os: ubuntu-22.04, shell: bash }
-          - { os: ubuntu-24.04, shell: bash }
+          - {os: ubuntu-22.04, shell: bash}
+          - {os: ubuntu-24.04, shell: bash}
           #- { os: windows-2022, shell: 'msys2 {0}' } Disabled until we upgrade to C++17 and find_package(Protobuf CONFIG REQUIRED)
         compiler:
-          - { cc: gcc, cxx: g++ }
-          - { cc: clang, cxx: clang++ }
+          - {cc: gcc, cxx: g++}
+          - {cc: clang, cxx: clang++}
         exclude:
           # Windows clang isn't being our friend,
           # JUCE seems to think it can use _get_tzname there
           # (it can't)
-          - sys: { os: windows-2022, shell: 'msys2 {0}' }
-            compiler: { cc: clang, cxx: clang++ }
+          - sys: {os: windows-2022, shell: 'msys2 {0}'}
+            compiler: {cc: clang, cxx: clang++}
     defaults:
       run:
         shell: "${{ matrix.sys.shell }}"
